@@ -6,3 +6,5 @@ int ft_putchar_len(char c);
 int ft_putstr_len(char *str);
 int ft_putnbr_len(int n);
 int ft_putunsigned_len(unsigned int n);
+int ft_puthex_len(unsigned int n, char format);
+int ft_putptr_len(void *ptr);
