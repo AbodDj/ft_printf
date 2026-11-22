@@ -6,7 +6,7 @@ int	ft_putstr_len(char *str)
 
 	len = 0;
 	if (str == NULL)
-		return (0);
+		return (write(1, "(null)", 6));
 	while (str[len] != '\0')
 	{
 		write(1, &str[len], 1);

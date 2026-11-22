@@ -1,8 +1,8 @@
 #include "ft_printf.h"
 
-int ft_putunsigned_len(unsigned int n)
+int	ft_putunsigned_len(unsigned int n)
 {
-	int len;
+	int	len;
 
 	len = 0;
 	if (n >= 10)
@@ -11,4 +11,3 @@ int ft_putunsigned_len(unsigned int n)
 	len++;
 	return (len);
 }
-

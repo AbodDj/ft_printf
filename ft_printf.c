@@ -1,5 +1,12 @@
 #include "ft_printf.h"
 
+static int	is_specifier(char c)
+{
+	return (c == 'c' || c == 's' || c == 'd' || c == 'i'
+		|| c == 'u' || c == 'x' || c == 'X'
+		|| c == 'p' || c == '%');
+}
+
 static int	format(char c, va_list args)
 {
 	int	count;
@@ -9,40 +16,57 @@ static int	format(char c, va_list args)
 		count += ft_putchar_len(va_arg(args, int));
 	else if (c == 's')
 		count += ft_putstr_len(va_arg(args, char *));
-	else if (c == 'd' ||(c == 'i'))
+	else if (c == 'd' || c == 'i')
 		count += ft_putnbr_len(va_arg(args, int));
 	else if (c == 'u')
 		count += ft_putunsigned_len(va_arg(args, unsigned int));
-	else if (c == 'x' ||(c == 'X'))
-		count += ft_puthex_len(va_arg(args, unsigned int), (c));
+	else if (c == 'x' || c == 'X')
+		count += ft_puthex_len(va_arg(args, unsigned int), c);
 	else if (c == 'p')
 		count += ft_putptr_len(va_arg(args, void *));
 	else if (c == '%')
 		count += ft_putchar_len('%');
 	return (count);
 }
-int	ft_printf(const char *str, ...)
+
+static int	handle_specifier(const char *str, int *i, va_list args)
 {
-	va_list args;
-	int	i;
 	int	len;
 
+	(*i)++;
+	if (str[*i] == '\0')
+		return (-1);
+	if (is_specifier(str[*i]))
+		return (format(str[*i], args));
+	len = ft_putchar_len('%');
+	len += ft_putchar_len(str[*i]);
+	return (len);
+}
+
+int	ft_printf(const char *str, ...)
+{
+	va_list	args;
+	int		i;
+	int		len;
+	int		res;
+
+	if (!str)
+		return (-1);
 	i = 0;
 	len = 0;
-	if(!str)
-		return(-1);
-	va_start(args,str);
-	while(str[i])
+	va_start(args, str);
+	while (str[i])
 	{
 		if (str[i] == '%')
 		{
-			i++;
-			len += format(str[i], args);
+			res = handle_specifier(str, &i, args);
+			if (res == -1)
+				return (va_end(args), -1);
+			len += res;
 		}
-		else 
+		else
 			len += ft_putchar_len(str[i]);
-		i++;			
+		i++;
 	}
-	va_end(args);
-	return (len);
+	return (va_end(args), len);
 }

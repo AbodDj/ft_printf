@@ -1,11 +1,13 @@
-int ft_putptr_len(void *ptr)
-{
-    int count;
+#include "ft_printf.h"
 
-    count = 0;
-    if (!ptr)
-        return (ft_putstr_len("(nil)"));
-    count += ft_putstr_len("0x");
-    count += ft_puthex_len((unsigned long)ptr, 'x');
-    return (count);
+int	ft_putptr_len(void *ptr)
+{
+	int	count;
+
+	count = 0;
+	if (!ptr)
+		return (ft_putstr_len("(nil)"));
+	count += ft_putstr_len("0x");
+	count += ft_puthex_len((unsigned long long)ptr, 'x');
+	return (count);
 }

@@ -1,8 +1,8 @@
 #include "ft_printf.h"
 
-int ft_putnbr_len(int n)
+int	ft_putnbr_len(int n)
 {
-	int len;
+	int	len;
 
 	len = 0;
 	if (n == -2147483648)
